@@ -21,9 +21,9 @@ export const LAUNCH_MODE = process.env.NEXT_PUBLIC_LAUNCH_MODE !== "false";
 export const launchRoutes = ["/", "/start", "/terms"];
 
 export const logo = {
-  src: "/logo.png", // 256×261 single-blue badge (pond ink on cream); sources in reference/brand/
-  width: 256,
-  height: 261,
+  src: "/logo.png", // 384×387 botanical engraved badge (Dec 2026); source in reference/brand/
+  width: 384,
+  height: 387,
   alt: "Hayes & Hare — Branding & Web",
 };
 

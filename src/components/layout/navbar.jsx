@@ -102,7 +102,7 @@ function NavEmblem() {
       />
       <span
         aria-hidden="true"
-        className="hare-eyelid pointer-events-none absolute rounded-full border-b-2 border-pond-darkest bg-ivory-lightest group-hover/nav:animate-hare-blink group-focus-within/nav:animate-hare-blink motion-reduce:animate-none"
+        className="hare-eyelid pointer-events-none absolute rounded-full border-b-2 border-pond-darkest bg-ivory group-hover/nav:animate-hare-blink group-focus-within/nav:animate-hare-blink motion-reduce:animate-none"
       />
     </span>
   );

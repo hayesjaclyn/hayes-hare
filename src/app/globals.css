@@ -566,10 +566,10 @@
 /* Eyelid over the hare's eye in public/logo.png (as % of the badge image),
    used by the navbar blink. Re-measure if the logo file changes. */
 @utility hare-eyelid {
-  left: 48.8%;
-  top: 40.4%;
-  width: 7.8%;
-  height: 4.6%;
+  left: 56%;
+  top: 41.1%;
+  width: 7.2%;
+  height: 3.9%;
   /* Open by default; the hare-blink keyframes animate this transform. */
   transform: scaleY(0);
   transform-origin: top;
