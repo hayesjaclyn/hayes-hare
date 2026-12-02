@@ -37,8 +37,7 @@ Both forms use this one Formspree form. You can tell them apart by the email sub
 
 1. Go to **vercel.com** and sign up with your GitHub account.
 2. Click **Add New… → Project** and import `hayes-hare`. Vercel detects Next.js on its own.
-3. Before you click Deploy, open **Environment Variables** and add:
-   - `NEXT_PUBLIC_FORMSPREE_ID` = your form ID from step 1
+3. No environment variables are needed: the Formspree form ID (`xyewrwlw`) is set in `src/lib/formspree.js`.
 4. Click **Deploy**. In a minute or two you'll get a link like `hayes-hare.vercel.app`.
 
 > If you add or change an environment variable later, go to **Deployments**, open the menu on the latest deployment and choose **Redeploy**. The new value only takes effect after a redeploy.
@@ -50,7 +49,7 @@ Both forms use this one Formspree form. You can tell them apart by the email sub
 3. Check your inbox. The very first submission asks you to **confirm the form** in an email from Formspree. Click the confirm button, and every submission after that arrives normally.
 4. Try `your-link/about`. It should bounce you back to the homepage.
 
-If a form says "didn't go through", the form ID is missing or wrong. Fix it in Vercel's environment variables, then redeploy.
+If a form says "didn't go through", the message ends with a code that says why. To use a different Formspree form, change the ID in `src/lib/formspree.js`.
 
 ## 5. Later: switch on the full site
 
