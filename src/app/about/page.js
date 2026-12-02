@@ -13,6 +13,7 @@ export default function AboutPage() {
     <>
       <PageHero
         className="pt-6 pb-10 md:pt-10 md:pb-14 lg:pt-12 lg:pb-16"
+        portrait={life.image}
         eyebrow={aboutMe.eyebrow} title={aboutMe.title} description={aboutMe.intro} />
 
       {/* Sits right under the header: drop the top padding so the gap is one
@@ -32,8 +33,6 @@ export default function AboutPage() {
           eyebrow={life.eyebrow}
           title={life.title}
           body={life.description}
-          image={life.image}
-          imagePosition="right"
         />
       </Section>
 
