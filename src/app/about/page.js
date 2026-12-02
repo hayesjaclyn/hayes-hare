@@ -1,4 +1,4 @@
-import { CtaSplit, FeatureSplit, PageHero, PortraitCard, Section } from "@/components/sections";
+import { CtaSplit, PageHero, PortraitCard, Section } from "@/components/sections";
 import { aboutMe } from "@/content/about";
 
 export const metadata = {
@@ -19,13 +19,9 @@ export default function AboutPage() {
       {/* Sits right under the header: drop the top padding so the gap is one
           section's worth, not two. */}
       <Section className="pt-0 md:pt-0 lg:pt-0">
-        <FeatureSplit
-          layout="wide"
-          eyebrow={story.eyebrow}
-          title={story.title}
-          body={story.body}
-          image={story.image}
-        />
+        {/* Text only for now: the owner took the hare illustration off this
+            page (Dec 2026). story.image is still set if it comes back. */}
+        <PortraitCard eyebrow={story.eyebrow} title={story.title} body={story.body} />
       </Section>
 
       <Section id="beyond-the-studio" scheme="scheme-2">
