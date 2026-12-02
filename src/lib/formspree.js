@@ -2,11 +2,12 @@
  * Sends a form to Formspree (https://formspree.io), which emails each
  * submission to the address on the Formspree account.
  *
- * Set NEXT_PUBLIC_FORMSPREE_ID to the form's ID (the part after /f/ in the
- * endpoint, e.g. "xyzabcde") in .env.local for local work and in Vercel →
- * Settings → Environment Variables for the live site.
+ * The form ID is the part after /f/ in the Formspree endpoint. It isn't a
+ * secret (it's visible in any Formspree form's page source), so it lives here
+ * in code. NEXT_PUBLIC_FORMSPREE_ID, if set, overrides it (e.g. a test form).
  */
-const FORM_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+const FORMSPREE_FORM_ID = "xyewrwlw"; // Hayes & Hare "Early access" form
+const FORM_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || FORMSPREE_FORM_ID;
 
 export const formspreeReady = Boolean(FORM_ID);
 
