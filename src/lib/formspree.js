@@ -10,6 +10,8 @@ const FORMSPREE_FORM_ID = "xyewrwlw"; // Hayes & Hare "Early access" form
 const FORM_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || FORMSPREE_FORM_ID;
 
 export const formspreeReady = Boolean(FORM_ID);
+/** Plain-HTML fallback target (used as a form `action` when JS is off). */
+export const formspreeEndpoint = `https://formspree.io/f/${FORM_ID}`;
 
 /**
  * @param {Record<string, string>} data  Flat key/value pairs. `_subject` sets

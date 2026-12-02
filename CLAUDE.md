@@ -380,7 +380,7 @@ Navbar and Footer render in `src/app/layout.js` for every route; sections 2–14
 - The homepage renders only `Header113` and `Cta40`.
 - The navbar has the logo and the gold-underlined "Get early access" only, with no menu at any size. The footer (`LaunchFooter`) has the logo, Terms and conditions and the copyright.
 - /start, /terms, `ProjectForm` success and not-found link only to launch routes (FAQ becomes terms; "Contact us" is dropped).
-- The homepage card posts the email to Formspree as "Early access sign-up", then goes to `/start?email=…`, and `ProjectForm` prefills from that. Without JS, it still GETs /start.
+- The homepage card **signs people up in place**: it posts the email to Formspree as "Early access sign-up" and swaps the form for a "You're on the list" message, with an optional *Book your spot* link to `/start?email=…` (`ProjectForm` prefills from that). On failure it shows the reason and stays put. It never redirects on its own. Without JS, the form posts straight to Formspree (`formspreeEndpoint`).
 
 Any new link on a launch page must point to a launch route or be gated on `LAUNCH_MODE`. Deployment steps for the owner are in `DEPLOY.md`.
 
