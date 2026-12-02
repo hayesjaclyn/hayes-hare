@@ -531,6 +531,38 @@
 }
 
 /* Logo badge: soft, tight shadow so it reads as a printed badge (matches btn-glass). */
+/* Hero hare: while the navbar is hovered or focused, the hare on the raven
+   tilts its head up (about the neck) and blinks once. Pure CSS via :has(), so
+   it plays together with the navbar badge's nod. */
+@keyframes hare-look-up {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(9deg); }
+  75% { transform: rotate(9deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes hare-look-blink {
+  0%, 38% { transform: scaleY(0); }
+  46%, 54% { transform: scaleY(1); }
+  62%, 100% { transform: scaleY(0); }
+}
+
+.hero-hare-eyelid {
+  /* A lid painted from the hare's own brow fur, with a fine lash line. */
+  background: url("/images/hero-hare-eyelid.png") center / 100% 100% no-repeat;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:has([data-navbar]:hover, [data-navbar]:focus-within) .hero-hare-head {
+    animation: hare-look-up 1600ms ease-in-out;
+  }
+  :root:has([data-navbar]:hover, [data-navbar]:focus-within) .hero-hare-eyelid {
+    animation: hare-look-blink 1600ms ease-in-out;
+  }
+}
+
 /* Eyelid over the hare's eye in public/logo.png (as % of the badge image),
    used by the navbar blink. Re-measure if the logo file changes. */
 @utility hare-eyelid {

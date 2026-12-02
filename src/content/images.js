@@ -30,6 +30,22 @@ export const images = {
       { src: "/images/hero-cloud-mid.webp", width: 473, height: 129, x: 34.267, y: 34.685, w: 28.188, drift: 24 },
       { src: "/images/hero-cloud-right.webp", width: 262, height: 121, x: 84.386, y: 49.093, w: 15.614, drift: 14 },
     ],
+    /**
+     * The hare's head and ears, lifted out so it can look up (tilt about the
+     * neck) and blink when the navbar is hovered. Base image has sky behind it
+     * and keeps the neck fur as a backing. `origin` is the neck pivot and
+     * `eye` the eyelid box, both in % of this layer.
+     */
+    hareHead: {
+      src: "/images/hero-hare-head.webp",
+      width: 194,
+      height: 130,
+      x: 62.157,
+      y: 3.095,
+      w: 11.561,
+      origin: "40.2% 91.5%",
+      eye: { left: 31.4, top: 63.4, width: 9.8, height: 8.6 },
+    },
   },
   /** Brand illustration: swallow in flight, transparent background (original in reference/brand/). */
   swallow: {
