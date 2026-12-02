@@ -13,7 +13,9 @@ export default function AboutPage() {
     <>
       <PageHero eyebrow={aboutMe.eyebrow} title={aboutMe.title} description={aboutMe.intro} />
 
-      <Section>
+      {/* Sits right under the header: drop the top padding so the gap is one
+          section's worth, not two. */}
+      <Section className="pt-0 md:pt-0 lg:pt-0">
         <FeatureSplit
           layout="wide"
           eyebrow={story.eyebrow}
