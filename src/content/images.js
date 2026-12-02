@@ -18,6 +18,18 @@ export const images = {
     width: 1678,
     height: 937,
     alt: "Illustration of a hare in a striped sweater riding a raven over the sea, as a whale surfaces below",
+    /**
+     * Three clouds lifted out of the painting (the base image has clean sky
+     * where they were) so they can drift with scroll. x/y/w are % of the
+     * painting; `drift` is how far each moves, as % of its own height, over
+     * the hero's scroll (negative = rises). The big right-hand cluster is
+     * tangled with the raven's wing, so it stays painted into the base.
+     */
+    clouds: [
+      { src: "/images/hero-cloud-left.webp", width: 708, height: 316, x: 0, y: 28.495, w: 42.193, drift: -8 },
+      { src: "/images/hero-cloud-mid.webp", width: 473, height: 129, x: 34.267, y: 34.685, w: 28.188, drift: 24 },
+      { src: "/images/hero-cloud-right.webp", width: 262, height: 121, x: 84.386, y: 49.093, w: 15.614, drift: 14 },
+    ],
   },
   /** Brand illustration: swallow in flight, transparent background (original in reference/brand/). */
   swallow: {

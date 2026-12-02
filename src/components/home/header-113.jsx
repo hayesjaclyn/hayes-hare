@@ -1,17 +1,17 @@
 import Link from "next/link";
 import React from "react";
 
+import { HeroIllustration } from "@/components/home/hero-illustration";
 import { Button } from "@/components/ui/button";
-import { images } from "@/content/images";
 
 /**
  * Homepage hero. Header block on scheme-2 (sage), then the brand illustration
  * full width beneath it, never cropped or overlaid, so the hare stays visible
+ * (its three loose clouds drift gently on scroll; see HeroIllustration)
  * at every size. The illustration's sky is the same sage, so the two join
  * without a visible edge. If the illustration changes, re-check that match.
  */
 export function Header113() {
-  const { hero } = images;
   return (
     <section className="scheme-2">
       {/* Centred type stack: eyebrow, headline, short intro, one button,
@@ -43,16 +43,8 @@ export function Header113() {
           </div>
         </div>
       </div>
-      <img
-        src={hero.src}
-        srcSet={hero.srcSet}
-        sizes="100vw"
-        width={hero.width}
-        height={hero.height}
-        alt={hero.alt}
-        fetchPriority="high"
-        className="block h-auto w-full [mask-image:linear-gradient(to_bottom,transparent,black_6%)]"
-      />
+      {/* Painting with gentle cloud parallax (see hero-illustration.jsx). */}
+      <HeroIllustration />
     </section>
   );
 }
