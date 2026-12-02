@@ -563,11 +563,14 @@
   }
 }
 
-/* About page swallow: an 8-frame wing strip (identity-swallow-flap.webp)
-   seen through a window the size of one frame. Two quick wingbeats, then a
-   glide; the bird bobs gently. Frame 0 is the resting pose. */
+/* About page swallow: a 12-frame strip of one full wingbeat
+   (identity-swallow-flap.webp: quick downstroke with the wings sweeping well
+   below the body, slower upstroke with them half folded, a little lift)
+   seen through a window the size of one frame. Two wingbeats, then a glide;
+   the bird bobs gently. Frame 0 is the painted pose. With N frames use
+   steps(N, jump-none). */
 .swallow-flap {
-  aspect-ratio: 330 / 265;
+  aspect-ratio: 330 / 262;
   width: 100%;
   background-repeat: no-repeat;
   background-position: 0% 0%;
@@ -575,10 +578,10 @@
 
 @keyframes swallow-flap {
   0% { background-position: 0% 0%; }
-  12% { background-position: 100% 0%; }
-  24% { background-position: 0% 0%; }
-  36% { background-position: 100% 0%; }
-  48%, 100% { background-position: 0% 0%; }
+  16% { background-position: 100% 0%; }
+  16.01% { background-position: 0% 0%; }
+  32% { background-position: 100% 0%; }
+  32.01%, 100% { background-position: 0% 0%; }
 }
 
 @keyframes swallow-bob {
@@ -588,7 +591,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .swallow-flap {
-    animation: swallow-flap 2400ms steps(8, jump-none) infinite;
+    animation: swallow-flap 2400ms steps(12, jump-none) infinite;
   }
   .swallow-flight {
     animation: swallow-bob 4800ms ease-in-out infinite;
