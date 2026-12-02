@@ -20,7 +20,7 @@ const initial = {
   email: "",
   website: "",
   fromScratch: false,
-  pages: ["Home"],
+  pages: [],
   notes: "",
   terms: false,
 };
