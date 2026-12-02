@@ -18,7 +18,9 @@ export const siteName = "Hayes & Hare";
  * variables) to bring back the full site. Nothing else needs to change.
  */
 export const LAUNCH_MODE = process.env.NEXT_PUBLIC_LAUNCH_MODE !== "false";
-export const launchRoutes = ["/", "/start", "/terms"];
+export const launchRoutes = ["/", "/about", "/start", "/terms"];
+/** Plain links shown in launch mode (navbar before "Get early access", and the footer). */
+export const launchNav = [{ label: "About", href: "/about" }];
 
 export const logo = {
   src: "/logo-botanical.png", // 384×387 botanical engraved badge (Dec 2026); source in reference/brand/

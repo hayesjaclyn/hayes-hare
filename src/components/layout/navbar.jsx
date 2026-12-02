@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import {
   LAUNCH_MODE,
+  launchNav,
   isActivePath,
   logo,
   mainNav,
@@ -123,13 +124,20 @@ export function Navbar() {
           <Link href="/" aria-label={`${logo.alt} — home`} className="py-2">
             <NavEmblem />
           </Link>
-          <NavLink
-            href={navCtas.primary.href}
-            pathname={nav.pathname}
-            className={`py-2 ${NAV_ITEM} ${NAV_CTA}`}
-          >
-            {navCtas.primary.label}
-          </NavLink>
+          <div className="flex items-center gap-6 md:gap-8">
+            {launchNav.map((item) => (
+              <NavLink key={item.href} href={item.href} pathname={nav.pathname} className={`py-2 ${NAV_ITEM}`}>
+                {item.label}
+              </NavLink>
+            ))}
+            <NavLink
+              href={navCtas.primary.href}
+              pathname={nav.pathname}
+              className={`py-2 ${NAV_ITEM} ${NAV_CTA}`}
+            >
+              {navCtas.primary.label}
+            </NavLink>
+          </div>
         </nav>
       </section>
     );

@@ -64,6 +64,12 @@ export const images = {
     alt: "Illustration of a twisting tree with gold and slate leaves and two glowing lanterns hanging from its branches",
   },
   /** Brand illustration: the hare studying a website design (16:9). `focus` keeps hare + site + swatches when cropped. */
+  jaclynMacy: {
+    src: "/images/about-jaclyn-macy.jpg",
+    width: 1000,
+    height: 1000,
+    alt: "Jaclyn in a black cap giving her fluffy white dog, Macy, a kiss on the cheek",
+  },
   identity: {
     src: "/images/identity-hare.jpg",
     srcSet: "/images/identity-hare-900.jpg 900w, /images/identity-hare.jpg 1672w",

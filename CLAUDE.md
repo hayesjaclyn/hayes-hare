@@ -26,7 +26,7 @@ Build and verify **one route per task**. Don't start the next route until the cu
 4. **Compare against the homepage.** Put the new page next to `/` and check that headings, section padding, buttons and cards match. Fix any drift before moving on.
 5. **Report and stop.** Summarize what was built, what was verified, and anything left open. Then wait for the go-ahead before starting the next route.
 
-Built and verified: `/about`, `/services`, `/work` + `/work/[slug]`, `/contact`, `/start`, `/faq`.
+Built and verified: `/about` (rebuilt Dec 2026 as Jaclyn's **About me** page: copy is her own words in `aboutMe` in `src/content/about.js`, so ask before changing personal details; hare illustration on the studio story, her photo with Macy, `images.jaclynMacy`, on the sage *Beyond the studio* card; the old agency/team exports in `about.js` are unused), `/services`, `/work` + `/work/[slug]`, `/contact`, `/start`, `/faq`.
 Also built: `/insights` + topic and article pages.
 Also built: `/terms` (content in `src/content/terms.js`; items marked CONFIRM need the owner's decision; draft, not legal advice).
 Remaining (still `PlaceholderPage`): `/login` → `/privacy`, `/accessibility`.
@@ -376,9 +376,9 @@ Navbar and Footer render in `src/app/layout.js` for every route; sections 2–14
 ## 8a. Launch mode (early access site)
 
 `LAUNCH_MODE` in `site-config.js` is **on unless** `NEXT_PUBLIC_LAUNCH_MODE=false`. While it's on:
-- Only `launchRoutes` (`/`, `/start`, `/terms`) are public. `src/middleware.js` 307-redirects every other page URL to `/`; files and `_next` are untouched.
+- Only `launchRoutes` (`/`, `/about`, `/start`, `/terms`) are public. `src/middleware.js` 307-redirects every other page URL to `/`; files and `_next` are untouched.
 - The homepage renders only `Header113` and `Cta40`.
-- The navbar has the logo and the gold-underlined "Get early access" only, with no menu at any size. The footer (`LaunchFooter`) has the logo, Terms and conditions and the copyright.
+- The navbar has the logo, the `launchNav` links ("About") and the gold-underlined "Get early access", with no menu at any size. The footer (`LaunchFooter`) has the logo, the `launchNav` links, Terms and conditions and the copyright. Add launch links to `launchNav` in `site-config.js`, never inline.
 - /start, /terms, `ProjectForm` success and not-found link only to launch routes (FAQ becomes terms; "Contact us" is dropped).
 - The homepage card **signs people up in place**: it posts the email to Formspree as "Early access sign-up" and swaps the form for a "You're on the list" message, with an optional *Book your spot* link to `/start?email=…` (`ProjectForm` prefills from that). On failure it shows the reason and stays put. It never redirects on its own. Without JS, the form posts straight to Formspree (`formspreeEndpoint`).
 

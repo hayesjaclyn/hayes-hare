@@ -2,7 +2,7 @@ import Link from "next/link";
 import React from "react";
 
 import { NewsletterForm } from "@/components/layout/newsletter-form";
-import { LAUNCH_MODE, footerNav, logo, siteName } from "@/components/layout/site-config";
+import { LAUNCH_MODE, footerNav, launchNav, logo, siteName } from "@/components/layout/site-config";
 
 function FooterLink({ link }) {
   // Destination not set yet (see site-config) — show the label without a dead link.
@@ -43,6 +43,11 @@ function LaunchFooter({ year }) {
           />
         </Link>
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-8">
+          {launchNav.map((item) => (
+            <Link key={item.href} href={item.href} className="underline underline-offset-4">
+              {item.label}
+            </Link>
+          ))}
           <Link href="/terms" className="underline underline-offset-4">
             Terms and conditions
           </Link>
