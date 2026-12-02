@@ -207,6 +207,25 @@
   --spacing-18: 4.5rem;
   --spacing-30: 7.5rem;
 
+  /* Navbar emblem: the hare nods (badge tips forward and settles) and blinks
+     once when the pointer or keyboard focus enters the navbar. */
+  --animate-hare-nod: hare-nod 900ms ease-in-out;
+  --animate-hare-blink: hare-blink 900ms ease-in-out;
+
+  @keyframes hare-nod {
+    0% { transform: rotate(0deg) translateY(0); }
+    30% { transform: rotate(-6deg) translateY(2px); }
+    60% { transform: rotate(2deg) translateY(0); }
+    80% { transform: rotate(-1deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  @keyframes hare-blink {
+    0%, 30% { transform: scaleY(0); }
+    40%, 50% { transform: scaleY(1); }
+    60%, 100% { transform: scaleY(0); }
+  }
+
   @keyframes accordion-down {
     from {
       height: 0px;
@@ -512,6 +531,18 @@
 }
 
 /* Logo badge: soft, tight shadow so it reads as a printed badge (matches btn-glass). */
+/* Eyelid over the hare's eye in public/logo.png (as % of the badge image),
+   used by the navbar blink. Re-measure if the logo file changes. */
+@utility hare-eyelid {
+  left: 48.8%;
+  top: 40.4%;
+  width: 7.8%;
+  height: 4.6%;
+  /* Open by default; the hare-blink keyframes animate this transform. */
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
 @utility logo-badge {
   filter: drop-shadow(0 1px 1px var(--color-neutral-darkest-10))
     drop-shadow(0 2px 4px var(--color-pond-darkest-15));

@@ -85,6 +85,29 @@ function NavLink({ href, pathname, className, children }) {
  */
 const SAGE_TOP_ROUTES = ["/"];
 
+/**
+ * The navbar badge. When the pointer (or keyboard focus) enters the navbar,
+ * the badge gives a small nod and the hare blinks once: an eyelid the colour
+ * of its fur closes over the eye for a moment. Off under reduced motion.
+ */
+function NavEmblem() {
+  return (
+    <span className="relative inline-block origin-bottom group-hover/nav:animate-hare-nod group-focus-within/nav:animate-hare-nod motion-reduce:animate-none">
+      <img
+        src={logo.src}
+        alt={logo.alt}
+        width={logo.width}
+        height={logo.height}
+        className="logo-badge block h-20 w-auto md:h-24"
+      />
+      <span
+        aria-hidden="true"
+        className="hare-eyelid pointer-events-none absolute rounded-full border-b-2 border-pond-darkest bg-ivory-lightest group-hover/nav:animate-hare-blink group-focus-within/nav:animate-hare-blink motion-reduce:animate-none"
+      />
+    </span>
+  );
+}
+
 export function Navbar() {
   const nav = useNavbarState();
   const scheme = SAGE_TOP_ROUTES.includes(nav.pathname) ? "scheme-2" : "scheme-1";
@@ -94,17 +117,11 @@ export function Navbar() {
     return (
       <section
         data-navbar=""
-        className={`z-[999] flex w-full items-center bg-scheme-background px-[5%] ${scheme}`}
+        className={`group/nav z-[999] flex w-full items-center bg-scheme-background px-[5%] ${scheme}`}
       >
         <nav aria-label="Main" className="flex min-h-16 w-full items-center justify-between gap-6 md:min-h-18">
           <Link href="/" aria-label={`${logo.alt} — home`} className="py-2">
-            <img
-              src={logo.src}
-              alt={logo.alt}
-              width={logo.width}
-              height={logo.height}
-              className="logo-badge h-20 w-auto md:h-24"
-            />
+            <NavEmblem />
           </Link>
           <NavLink
             href={navCtas.primary.href}
@@ -121,18 +138,12 @@ export function Navbar() {
   return (
     <section
       data-navbar=""
-      className={`z-[999] flex w-full items-center bg-scheme-background lg:min-h-18 lg:px-[5%] ${scheme}`}
+      className={`group/nav z-[999] flex w-full items-center bg-scheme-background lg:min-h-18 lg:px-[5%] ${scheme}`}
     >
       <div className="size-full lg:flex lg:items-center lg:justify-between">
         <div className="flex min-h-16 items-center justify-between px-[5%] md:min-h-18 lg:min-h-full lg:px-0">
           <Link href="/" aria-label={`${logo.alt} — home`} className="py-2">
-            <img
-              src={logo.src}
-              alt={logo.alt}
-              width={logo.width}
-              height={logo.height}
-              className="logo-badge h-20 w-auto md:h-24"
-            />
+            <NavEmblem />
           </Link>
           <button
             type="button"
