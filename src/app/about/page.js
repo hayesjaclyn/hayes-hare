@@ -11,7 +11,9 @@ export default function AboutPage() {
   const { story, life, closing } = aboutMe;
   return (
     <>
-      <PageHero eyebrow={aboutMe.eyebrow} title={aboutMe.title} description={aboutMe.intro} />
+      <PageHero
+        className="pt-6 pb-10 md:pt-10 md:pb-14 lg:pt-12 lg:pb-16"
+        eyebrow={aboutMe.eyebrow} title={aboutMe.title} description={aboutMe.intro} />
 
       {/* Sits right under the header: drop the top padding so the gap is one
           section's worth, not two. */}

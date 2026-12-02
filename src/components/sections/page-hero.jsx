@@ -5,11 +5,12 @@ import { Section, SectionHeader } from "@/components/sections/section";
 
 /**
  * Inner-page hero: centred h1 header block, optional wide image below.
+ * The page's only <h1>. `className` adjusts the section padding (About pulls it up).
  * The page's only <h1>. Uses the "Hero title" type role (text-h1).
  */
-export function PageHero({ eyebrow, title, description, actions, tags, meta, image, children }) {
+export function PageHero({ eyebrow, title, description, actions, tags, meta, image, children, className }) {
   return (
-    <Section>
+    <Section className={className}>
       <SectionHeader
         as="h1"
         titleClassName="text-h1"
