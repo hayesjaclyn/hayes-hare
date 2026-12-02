@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 const cardVariants = cva("overflow-hidden rounded-card", {
     variants: {
         variant: {
-            default: "border border-scheme-border bg-scheme-foreground text-scheme-text",
+            default: "card-paper text-scheme-text",
             transparent: "border border-white bg-transparent text-white",
         },
     },

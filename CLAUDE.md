@@ -220,7 +220,7 @@ Fonts are self-hosted: `@font-face` rules at the top of `src/app/globals.css` lo
 | `rounded-checkbox` | 2px | Checkbox |
 
 - **UI style "glass":** buttons are **soft glass pills** (`rounded-button` = 9999px), from the `btn-glass` utility in `globals.css`: a smooth glow fading down from the top (no hard edge), a thin bright inner rim like the edge of a glass pane, and a wide soft shadow tinted with `pond` so the button floats. Hover lifts 1px and brightens; active settles; keyboard focus shows a 2px `pond` outline, offset 3px (don't remove it). Light buttons (`secondary`, `secondary-alt`) add `btn-frost`: see-through (`white-40` / `white-15`), 16px backdrop blur, bright inner rim **plus a faint `pond-darkest-15` hairline** so the edge still reads on white cards. Use `<Button>`; never hand-build button shadows. Motion is off under `prefers-reduced-motion`. Model: the owner's "glassy" reference (frosted pills over a soft photo).
-- **Cards are outlined:** `border border-scheme-border bg-scheme-foreground`, 1px border, 8px radius, `overflow-hidden`. No drop shadows on cards.
+- **Cards are blended (Dec 2026):** no outline and no solid white box. The `Card` default variant uses the `card-paper` utility: a soft `white-50` wash with the paper grain, faded out at all four edges (`--feather`, 2.5rem) so content sits on the page like the owner's pastel storybook reference. Illustrations inside cards use `feather-edges` so they dissolve into the page instead of ending in a hard rectangle (FeatureSplit does this). 8px radius, `overflow-hidden`, no drop shadows. Form fields keep their borders.
 - Transitions: `transition-all duration-200 ease-in-out`.
 
 ---

@@ -631,3 +631,41 @@
     filter: brightness(0) invert(1);
   }
 }
+
+/* Blended cards (Dec 2026): instead of an outlined white box, a card is a
+   soft wash of paper that fades out at its edges, so content sits on the page
+   like the illustrated sections of the owner's "pastel green landing page"
+   reference. The wash is a pseudo-element so text and images stay crisp. It
+   carries the same paper grain as the sage. Strength: the wash colour (white-50);
+   softness: --feather. */
+@utility card-paper {
+  --feather: 2.5rem;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background-color: transparent;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--color-white-50);
+    background-image: var(--paper-grain);
+    background-size: 220px 220px;
+    mask-image:
+      linear-gradient(to right, transparent, black var(--feather), black calc(100% - var(--feather)), transparent),
+      linear-gradient(to bottom, transparent, black var(--feather), black calc(100% - var(--feather)), transparent);
+    mask-composite: intersect;
+  }
+}
+
+/* Feathered illustration edges: the picture dissolves into the page instead
+   of ending in a hard rectangle. Use on illustrations inside blended cards. */
+@utility feather-edges {
+  --feather: 6%;
+  mask-image:
+    linear-gradient(to right, transparent, black var(--feather), black calc(100% - var(--feather)), transparent),
+    linear-gradient(to bottom, transparent, black var(--feather), black calc(100% - var(--feather)), transparent);
+  mask-composite: intersect;
+}

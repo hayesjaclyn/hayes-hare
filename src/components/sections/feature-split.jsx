@@ -40,7 +40,7 @@ export function FeatureSplit({
             width={image.width ?? 1600}
             height={image.height ?? 900}
             loading="lazy"
-            className="block h-auto w-full"
+            className="feather-edges block h-auto w-full"
           />
         )}
         <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-2 md:gap-12 md:p-8 lg:gap-20 lg:p-12">
@@ -73,7 +73,7 @@ export function FeatureSplit({
           width={1500}
           height={1500}
           loading="lazy"
-          className="size-full object-cover"
+          className="feather-edges size-full object-cover"
         />
       </div>
       <div className="p-6 md:p-8 lg:p-12">
