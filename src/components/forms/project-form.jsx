@@ -35,7 +35,7 @@ export function ProjectForm({ responseTime }) {
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState("");
   const [honeypot, setHoneypot] = useState("");
 
   // The homepage card sends people here as /start?email=… — carry it over.
@@ -72,8 +72,8 @@ export function ProjectForm({ responseTime }) {
     }
     // Deposits are requested by email after review (see "What happens next").
     setSending(true);
-    setFailed(false);
-    const ok = await sendForm({
+    setFailed("");
+    const result = await sendForm({
       _subject: `Early access booking: ${values.business.trim()}`,
       form: "Early access booking",
       name: values.name.trim(),
@@ -86,8 +86,8 @@ export function ProjectForm({ responseTime }) {
       _gotcha: honeypot,
     });
     setSending(false);
-    if (ok) setSent(true);
-    else setFailed(true);
+    if (result.ok) setSent(true);
+    else setFailed(result.error || "Unknown error.");
   };
 
   if (sent) {
@@ -181,7 +181,7 @@ export function ProjectForm({ responseTime }) {
       />
       {failed && (
         <p role="alert" className="text-small font-semibold">
-          Sorry, your booking didn't go through. Please try again in a moment.
+          Sorry, your booking didn't go through. {failed}
         </p>
       )}
       <div>

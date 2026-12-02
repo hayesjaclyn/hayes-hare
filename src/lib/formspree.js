@@ -13,16 +13,18 @@ export const formspreeReady = Boolean(FORM_ID);
 /**
  * @param {Record<string, string>} data  Flat key/value pairs. `_subject` sets
  *   the email subject; `email` becomes the reply-to address.
- * @returns {Promise<boolean>} true when Formspree accepted the submission.
+ * @returns {Promise<{ ok: boolean, error?: string }>} `error` is a short
+ *   reason (Formspree's own message when it sends one) to show to the visitor.
  */
 export async function sendForm(data) {
   if (!FORM_ID) {
     // Never pretend a signup was saved on the live site.
     if (process.env.NODE_ENV !== "production") {
       console.warn("NEXT_PUBLIC_FORMSPREE_ID is not set; form not sent.", data);
-      return true;
+      return { ok: true };
     }
-    return false;
+    console.error("NEXT_PUBLIC_FORMSPREE_ID was not set when this site was built.");
+    return { ok: false, error: "The booking form isn't connected yet (code: no-form-id)." };
   }
   try {
     const res = await fetch(`https://formspree.io/f/${FORM_ID}`, {
@@ -30,8 +32,14 @@ export async function sendForm(data) {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(data),
     });
-    return res.ok;
-  } catch {
-    return false;
+    if (res.ok) return { ok: true };
+    const body = await res.json().catch(() => ({}));
+    const reason =
+      body?.errors?.map((e) => e.message).join(" ") || body?.error || `status ${res.status}`;
+    console.error("Formspree rejected the submission:", res.status, body);
+    return { ok: false, error: `${reason} (code: ${res.status}).` };
+  } catch (err) {
+    console.error("Could not reach Formspree:", err);
+    return { ok: false, error: "We couldn't reach the server. Check your connection (code: network)." };
   }
 }
