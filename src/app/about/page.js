@@ -1,4 +1,4 @@
-import { CtaSplit, FeatureSplit, PageHero, Section } from "@/components/sections";
+import { CtaSplit, FeatureSplit, PageHero, PortraitCard, Section } from "@/components/sections";
 import { aboutMe } from "@/content/about";
 
 export const metadata = {
@@ -24,7 +24,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="beyond-the-studio" scheme="scheme-2">
-        <FeatureSplit
+        <PortraitCard
           eyebrow={life.eyebrow}
           title={life.title}
           body={life.description}

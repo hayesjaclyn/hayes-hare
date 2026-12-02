@@ -9,3 +9,4 @@ export { FaqList } from "./faq-list";
 export { CtaSplit } from "./cta-split";
 export { ImageBand } from "./image-band";
 export { ArticleBody } from "./article-body";
+export { PortraitCard } from "./portrait-card";
