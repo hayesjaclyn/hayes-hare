@@ -70,6 +70,22 @@ export const images = {
     height: 1000,
     alt: "Jaclyn in a black cap giving her fluffy white dog, Macy, a kiss on the cheek",
   },
+  /**
+   * About page: the identity illustration with the swallow lifted out so it
+   * can flap. `base` has clean sky where the bird was; `swallow` is an
+   * 8-frame strip (wings bending down from the shoulder), placed at its
+   * painted spot (left/top/width in % of the illustration).
+   */
+  identityFlying: {
+    base: {
+      src: "/images/identity-hare-nobird.jpg",
+      srcSet: "/images/identity-hare-nobird-900.jpg 900w, /images/identity-hare-nobird.jpg 1672w",
+      width: 1672,
+      height: 941,
+      alt: "Illustration of a hare in a striped sweater studying a website design floating in the clouds, with a swallow flying overhead, colour swatches, a type sample and a fountain pen",
+    },
+    swallow: { src: "/images/identity-swallow-flap.webp", frames: 8, left: 5.084, top: 2.976, width: 19.737 },
+  },
   identity: {
     src: "/images/identity-hare.jpg",
     srcSet: "/images/identity-hare-900.jpg 900w, /images/identity-hare.jpg 1672w",

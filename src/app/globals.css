@@ -563,6 +563,38 @@
   }
 }
 
+/* About page swallow: an 8-frame wing strip (identity-swallow-flap.webp)
+   seen through a window the size of one frame. Two quick wingbeats, then a
+   glide; the bird bobs gently. Frame 0 is the resting pose. */
+.swallow-flap {
+  aspect-ratio: 330 / 265;
+  width: 100%;
+  background-repeat: no-repeat;
+  background-position: 0% 0%;
+}
+
+@keyframes swallow-flap {
+  0% { background-position: 0% 0%; }
+  12% { background-position: 100% 0%; }
+  24% { background-position: 0% 0%; }
+  36% { background-position: 100% 0%; }
+  48%, 100% { background-position: 0% 0%; }
+}
+
+@keyframes swallow-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .swallow-flap {
+    animation: swallow-flap 2400ms steps(8, jump-none) infinite;
+  }
+  .swallow-flight {
+    animation: swallow-bob 4800ms ease-in-out infinite;
+  }
+}
+
 /* Eyelid over the hare's eye in public/logo.png (as % of the badge image),
    used by the navbar blink. Re-measure if the logo file changes. */
 @utility hare-eyelid {

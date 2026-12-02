@@ -26,7 +26,7 @@ Build and verify **one route per task**. Don't start the next route until the cu
 4. **Compare against the homepage.** Put the new page next to `/` and check that headings, section padding, buttons and cards match. Fix any drift before moving on.
 5. **Report and stop.** Summarize what was built, what was verified, and anything left open. Then wait for the go-ahead before starting the next route.
 
-Built and verified: `/about` (rebuilt Dec 2026 as Jaclyn's **About me** page: copy is her own words in `aboutMe` in `src/content/about.js`, so ask before changing personal details; hare illustration on the studio story, her photo with Macy, `images.jaclynMacy`, as a round `PortraitCard` portrait on the sage *Beyond the studio* section; the old agency/team exports in `about.js` are unused), `/services`, `/work` + `/work/[slug]`, `/contact`, `/start`, `/faq`.
+Built and verified: `/about` (rebuilt Dec 2026 as Jaclyn's **About me** page: copy is her own words in `aboutMe` in `src/content/about.js`, so ask before changing personal details; hare illustration on the studio story with **the swallow flapping** (`FlyingSwallowIllustration` in `src/components/about/`: base `identity-hare-nobird.jpg` with the sky repainted where the bird was, plus an 8-frame wing strip `identity-swallow-flap.webp` stepped by the `.swallow-flap` CSS, two wingbeats then a glide over 2.4s, gentle bob, still under reduced motion; frames made by `reference/brand/identity-swallow-frames.py`; use `steps(8, jump-none)` for 8 frames), her photo with Macy, `images.jaclynMacy`, as a round `PortraitCard` portrait on the sage *Beyond the studio* section; the old agency/team exports in `about.js` are unused), `/services`, `/work` + `/work/[slug]`, `/contact`, `/start`, `/faq`.
 Also built: `/insights` + topic and article pages.
 Also built: `/terms` (content in `src/content/terms.js`; items marked CONFIRM need the owner's decision; draft, not legal advice).
 Remaining (still `PlaceholderPage`): `/login` → `/privacy`, `/accessibility`.
@@ -320,7 +320,7 @@ Each one is the homepage pattern it came from, turned into a data-driven compone
 | `SectionHeader` | header blocks | eyebrow / title / description / actions; `align="center"` (default) or `"start"`; children render under the description |
 | `Actions` | button rows | `[{ label, href, variant?, external? }]`. Link variants get the chevron automatically |
 | `PageHero` | — | Inner-page `<h1>` header, optional `tags` and wide `image`. Exactly one per page |
-| `FeatureSplit` | layout-504 tab card | Image + text card with optional `list` (CheckList). `id` makes it an anchor. `layout="wide"` for 16:9 illustrations: image full width at its own ratio, text in two columns below (Services `#visual-identity`) |
+| `FeatureSplit` | layout-504 tab card | Image + text card with optional `list` (CheckList). `id` makes it an anchor. `layout="wide"` for 16:9 illustrations: image full width at its own ratio, text in two columns below (Services `#visual-identity`). In the wide layout, `media` replaces the image with any element (About uses the flying swallow) |
 | `CardGrid` | layout-375 | Card grid (`columns` 3/4/5), optional image + link. Team, process steps |
 | `ProjectGrid`, `TagList` | portfolio-14 | Masonry project cards linking to `/work/[slug]`; badge tag rows |
 | `StatGrid`, `BeforeAfter` | testimonial card padding | Outcome figures; before/after image pair |

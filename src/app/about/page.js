@@ -1,4 +1,5 @@
 import { CtaSplit, FeatureSplit, PageHero, PortraitCard, Section } from "@/components/sections";
+import { FlyingSwallowIllustration } from "@/components/about/flying-swallow";
 import { aboutMe } from "@/content/about";
 
 export const metadata = {
@@ -20,6 +21,7 @@ export default function AboutPage() {
           title={story.title}
           body={story.body}
           image={story.image}
+          media={<FlyingSwallowIllustration />}
         />
       </Section>
 
