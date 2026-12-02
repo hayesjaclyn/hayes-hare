@@ -73,7 +73,7 @@ export const images = {
   /**
    * About page: the identity illustration with the swallow lifted out so it
    * can flap. `base` has clean sky where the bird was; `swallow` is a
-   * 12-frame strip of one full wingbeat (frame 0 = the painted pose), placed at its
+   * 19-frame strip of one full wingbeat, top to bottom (frame 0 = the painted pose), placed at its
    * painted spot (left/top/width in % of the illustration).
    */
   identityFlying: {
@@ -84,7 +84,7 @@ export const images = {
       height: 941,
       alt: "Illustration of a hare in a striped sweater studying a website design floating in the clouds, with a swallow flying overhead, colour swatches, a type sample and a fountain pen",
     },
-    swallow: { src: "/images/identity-swallow-flap.webp", frames: 12, left: 5.084, top: 3.294, width: 19.737 },
+    swallow: { src: "/images/identity-swallow-flap.webp", frames: 19, left: 5.084, top: 1.382, width: 19.737 },
   },
   identity: {
     src: "/images/identity-hare.jpg",
