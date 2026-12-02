@@ -27,7 +27,7 @@ export function PortraitCard({ id, eyebrow, title, body, image, actions, imagePo
         width={image.width}
         height={image.height}
         loading="lazy"
-        className="size-56 shrink-0 rounded-full object-cover ring-2 ring-gilt-dark ring-offset-4 ring-offset-white md:size-64 lg:size-72"
+        className="size-64 shrink-0 rounded-full object-cover ring-2 ring-gilt-dark ring-offset-4 ring-offset-white md:size-72 lg:size-80"
       />
       <div className="w-full">
         {eyebrow && <p className="mb-3 font-semibold md:mb-4">{eyebrow}</p>}

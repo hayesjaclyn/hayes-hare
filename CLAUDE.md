@@ -327,7 +327,7 @@ Each one is the homepage pattern it came from, turned into a data-driven compone
 | `FaqList` | faq-02 | Grouped accordion; group `id`s are anchors |
 | `CtaSplit` | cta-13 | Title left, text + actions right |
 | `ImageBand` | layout-467 | Full-bleed photo + overlay + white text, on-photo button variants |
-| `PortraitCard` | — | Text card with a **round portrait** (size-56/64/72, `ring-2 ring-gilt-dark` offset on white, echoing the badge's gold ring); `imagePosition="right"`; photo above text on phones. About *Beyond the studio* |
+| `PortraitCard` | — | Text card with a **round portrait** (size-64/72/80, `ring-2 ring-gilt-dark` offset on white, echoing the badge's gold ring); `imagePosition="right"`; photo above text on phones. About *Beyond the studio* |
 | `CheckList` | — | Ticked list (deliverables, what's included) |
 | `ArticleBody` | — | Renders article blocks (`p`, `h2`, `ul`/`ol`, `note`) in a `max-w-lg` column |
 | `TopicNav` (`sections/topic-nav`) | layout-504 tab triggers | Insights topic links with underline on the current topic |
